@@ -1,0 +1,9 @@
+.esphome/
+secrets.yaml
+devices/secrets.yaml
+*.bin
+*.elf
+*.uf2
+*.factory.bin
+*.ota.bin
+*.log

@@ -1,0 +1,110 @@
+sensor:
+  - platform: integration
+    source: sensor.sdm630_gateway_grid_import_power
+    name: Grid Import Energy
+    unit_prefix: k
+    round: 3
+    method: left
+
+  - platform: integration
+    source: sensor.sdm630_gateway_grid_export_power
+    name: Grid Export Energy
+    unit_prefix: k
+    round: 3
+    method: left
+
+utility_meter:
+  grid_import_energy_today:
+    source: sensor.grid_import_energy
+    cycle: daily
+  grid_export_energy_today:
+    source: sensor.grid_export_energy
+    cycle: daily
+  grid_import_energy_this_month:
+    source: sensor.grid_import_energy
+    cycle: monthly
+  grid_export_energy_this_month:
+    source: sensor.grid_export_energy
+    cycle: monthly
+
+  sdm630_import_energy_today:
+    source: sensor.sdm630_gateway_sdm630_import_active_energy
+    cycle: daily
+  sdm630_export_energy_today:
+    source: sensor.sdm630_gateway_sdm630_export_active_energy
+    cycle: daily
+  sdm630_import_energy_this_week:
+    source: sensor.sdm630_gateway_sdm630_import_active_energy
+    cycle: weekly
+  sdm630_export_energy_this_week:
+    source: sensor.sdm630_gateway_sdm630_export_active_energy
+    cycle: weekly
+  sdm630_import_energy_this_month:
+    source: sensor.sdm630_gateway_sdm630_import_active_energy
+    cycle: monthly
+  sdm630_export_energy_this_month:
+    source: sensor.sdm630_gateway_sdm630_export_active_energy
+    cycle: monthly
+  sdm630_import_energy_this_year:
+    source: sensor.sdm630_gateway_sdm630_import_active_energy
+    cycle: yearly
+  sdm630_export_energy_this_year:
+    source: sensor.sdm630_gateway_sdm630_export_active_energy
+    cycle: yearly
+
+  sdm630_l1_import_energy_today:
+    source: sensor.sdm630_gateway_sdm630_l1_import_energy
+    cycle: daily
+  sdm630_l1_export_energy_today:
+    source: sensor.sdm630_gateway_sdm630_l1_export_energy
+    cycle: daily
+  sdm630_l1_import_energy_this_month:
+    source: sensor.sdm630_gateway_sdm630_l1_import_energy
+    cycle: monthly
+  sdm630_l1_export_energy_this_month:
+    source: sensor.sdm630_gateway_sdm630_l1_export_energy
+    cycle: monthly
+  sdm630_l1_import_energy_this_year:
+    source: sensor.sdm630_gateway_sdm630_l1_import_energy
+    cycle: yearly
+  sdm630_l1_export_energy_this_year:
+    source: sensor.sdm630_gateway_sdm630_l1_export_energy
+    cycle: yearly
+
+  sdm630_l2_import_energy_today:
+    source: sensor.sdm630_gateway_sdm630_l2_import_energy
+    cycle: daily
+  sdm630_l2_export_energy_today:
+    source: sensor.sdm630_gateway_sdm630_l2_export_energy
+    cycle: daily
+  sdm630_l2_import_energy_this_month:
+    source: sensor.sdm630_gateway_sdm630_l2_import_energy
+    cycle: monthly
+  sdm630_l2_export_energy_this_month:
+    source: sensor.sdm630_gateway_sdm630_l2_export_energy
+    cycle: monthly
+  sdm630_l2_import_energy_this_year:
+    source: sensor.sdm630_gateway_sdm630_l2_import_energy
+    cycle: yearly
+  sdm630_l2_export_energy_this_year:
+    source: sensor.sdm630_gateway_sdm630_l2_export_energy
+    cycle: yearly
+
+  sdm630_l3_import_energy_today:
+    source: sensor.sdm630_gateway_sdm630_l3_import_energy
+    cycle: daily
+  sdm630_l3_export_energy_today:
+    source: sensor.sdm630_gateway_sdm630_l3_export_energy
+    cycle: daily
+  sdm630_l3_import_energy_this_month:
+    source: sensor.sdm630_gateway_sdm630_l3_import_energy
+    cycle: monthly
+  sdm630_l3_export_energy_this_month:
+    source: sensor.sdm630_gateway_sdm630_l3_export_energy
+    cycle: monthly
+  sdm630_l3_import_energy_this_year:
+    source: sensor.sdm630_gateway_sdm630_l3_import_energy
+    cycle: yearly
+  sdm630_l3_export_energy_this_year:
+    source: sensor.sdm630_gateway_sdm630_l3_export_energy
+    cycle: yearly

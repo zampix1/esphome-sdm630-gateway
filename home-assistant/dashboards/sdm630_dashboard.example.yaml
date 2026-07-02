@@ -1,0 +1,359 @@
+title: SDM630
+views:
+  - title: Quadro
+    path: sdm630
+    icon: mdi:transmission-tower-export
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: markdown
+            content: |
+              ## SDM630 Gateway
+              Quadro rapido del punto di scambio.
+              `Export` e `Import Grid` seguono il saldo complessivo di rete.
+
+          - type: gauge
+            entity: sensor.sdm630_gateway_sdm630_total_power
+            name: Scambio Totale
+            min: -12000
+            max: 12000
+            needle: true
+            severity:
+              green: -12000
+              yellow: -1000
+              red: 1000
+
+          - type: gauge
+            entity: sensor.sdm630_gateway_grid_export_power
+            name: Export Grid
+            min: 0
+            max: 12000
+            needle: true
+            severity:
+              green: 0
+              yellow: 2500
+              red: 7000
+
+          - type: gauge
+            entity: sensor.sdm630_gateway_grid_import_power
+            name: Import Grid
+            min: 0
+            max: 12000
+            needle: true
+            severity:
+              green: 0
+              yellow: 2500
+              red: 7000
+
+          - type: gauge
+            entity: sensor.sdm630_gateway_sdm630_frequency
+            name: Frequenza
+            min: 49
+            max: 51
+            severity:
+              green: 49.8
+              yellow: 49.5
+              red: 49.2
+
+      - type: grid
+        cards:
+          - type: history-graph
+            title: Potenza di Scambio
+            hours_to_show: 24
+            refresh_interval: 15
+            entities:
+              - entity: sensor.sdm630_gateway_sdm630_total_power
+                name: Totale
+              - entity: sensor.sdm630_gateway_grid_export_power
+                name: Export
+              - entity: sensor.sdm630_gateway_grid_import_power
+                name: Import
+
+          - type: statistics-graph
+            title: Potenza Attiva per Fase
+            chart_type: line
+            period: hour
+            days_to_show: 1
+            stat_types:
+              - mean
+            entities:
+              - entity: sensor.sdm630_gateway_sdm630_l1_active_power
+                name: L1
+              - entity: sensor.sdm630_gateway_sdm630_l2_active_power
+                name: L2
+              - entity: sensor.sdm630_gateway_sdm630_l3_active_power
+                name: L3
+
+      - type: grid
+        cards:
+          - type: entities
+            title: Rete e Neutro
+            show_header_toggle: false
+            entities:
+              - entity: sensor.sdm630_gateway_sdm630_l1_l2_voltage
+                name: L1-L2
+              - entity: sensor.sdm630_gateway_sdm630_l2_l3_voltage
+                name: L2-L3
+              - entity: sensor.sdm630_gateway_sdm630_l3_l1_voltage
+                name: L3-L1
+              - entity: sensor.sdm630_gateway_sdm630_average_line_line_voltage
+                name: Media line-line
+              - entity: sensor.sdm630_gateway_sdm630_neutral_current
+                name: Corrente neutro
+
+          - type: entities
+            title: Demand
+            show_header_toggle: false
+            entities:
+              - entity: sensor.sdm630_gateway_sdm630_total_system_power_demand
+                name: Demand attiva
+              - entity: sensor.sdm630_gateway_sdm630_total_system_va_demand
+                name: Demand apparente
+              - entity: sensor.sdm630_gateway_sdm630_maximum_total_system_power_demand
+                name: Max demand attiva
+              - entity: sensor.sdm630_gateway_sdm630_maximum_total_system_va_demand
+                name: Max demand apparente
+              - entity: sensor.sdm630_gateway_sdm630_neutral_current_demand
+                name: Demand neutro
+              - entity: sensor.sdm630_gateway_sdm630_max_neutral_current_demand
+                name: Max neutro
+
+  - title: Fasi
+    path: sdm630-fasi
+    icon: mdi:sine-wave
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: entities
+            title: L1
+            show_header_toggle: false
+            entities:
+              - entity: sensor.sdm630_gateway_sdm630_l1_voltage
+                name: Tensione
+              - entity: sensor.sdm630_gateway_sdm630_l1_current
+                name: Corrente
+              - entity: sensor.sdm630_gateway_sdm630_l1_active_power
+                name: Potenza attiva
+              - entity: sensor.sdm630_gateway_sdm630_l1_apparent_power
+                name: Potenza apparente
+              - entity: sensor.sdm630_gateway_sdm630_l1_reactive_power
+                name: Potenza reattiva
+              - entity: sensor.sdm630_gateway_sdm630_l1_power_factor
+                name: PF
+              - entity: sensor.sdm630_gateway_sdm630_l1_phase_angle
+                name: Angolo
+
+          - type: entities
+            title: L2
+            show_header_toggle: false
+            entities:
+              - entity: sensor.sdm630_gateway_sdm630_l2_voltage
+                name: Tensione
+              - entity: sensor.sdm630_gateway_sdm630_l2_current
+                name: Corrente
+              - entity: sensor.sdm630_gateway_sdm630_l2_active_power
+                name: Potenza attiva
+              - entity: sensor.sdm630_gateway_sdm630_l2_apparent_power
+                name: Potenza apparente
+              - entity: sensor.sdm630_gateway_sdm630_l2_reactive_power
+                name: Potenza reattiva
+              - entity: sensor.sdm630_gateway_sdm630_l2_power_factor
+                name: PF
+              - entity: sensor.sdm630_gateway_sdm630_l2_phase_angle
+                name: Angolo
+
+          - type: entities
+            title: L3
+            show_header_toggle: false
+            entities:
+              - entity: sensor.sdm630_gateway_sdm630_l3_voltage
+                name: Tensione
+              - entity: sensor.sdm630_gateway_sdm630_l3_current
+                name: Corrente
+              - entity: sensor.sdm630_gateway_sdm630_l3_active_power
+                name: Potenza attiva
+              - entity: sensor.sdm630_gateway_sdm630_l3_apparent_power
+                name: Potenza apparente
+              - entity: sensor.sdm630_gateway_sdm630_l3_reactive_power
+                name: Potenza reattiva
+              - entity: sensor.sdm630_gateway_sdm630_l3_power_factor
+                name: PF
+              - entity: sensor.sdm630_gateway_sdm630_l3_phase_angle
+                name: Angolo
+
+  - title: Energie
+    path: sdm630-energie
+    icon: mdi:counter
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: entities
+            title: Totali SDM630
+            show_header_toggle: false
+            entities:
+              - entity: sensor.sdm630_gateway_sdm630_import_active_energy
+                name: Import totale
+              - entity: sensor.sdm630_gateway_sdm630_export_active_energy
+                name: Export totale
+              - entity: sensor.sdm630_gateway_sdm630_import_reactive_energy
+                name: Import reattivo
+              - entity: sensor.sdm630_gateway_sdm630_export_reactive_energy
+                name: Export reattivo
+
+          - type: entities
+            title: Totali Grid Like
+            show_header_toggle: false
+            entities:
+              - entity: sensor.grid_import_energy
+                name: Import Grid
+              - entity: sensor.grid_export_energy
+                name: Export Grid
+              - entity: sensor.grid_import_energy_today
+                name: Import oggi
+              - entity: sensor.grid_export_energy_today
+                name: Export oggi
+              - entity: sensor.grid_import_energy_this_month
+                name: Import mese
+              - entity: sensor.grid_export_energy_this_month
+                name: Export mese
+
+      - type: grid
+        cards:
+          - type: entities
+            title: Import Periodi
+            show_header_toggle: false
+            entities:
+              - entity: sensor.sdm630_import_energy_today
+                name: Oggi
+              - entity: sensor.sdm630_import_energy_this_week
+                name: Questa settimana
+              - entity: sensor.sdm630_import_energy_this_month
+                name: Questo mese
+              - entity: sensor.sdm630_import_energy_this_year
+                name: Quest'anno
+              - entity: sensor.sdm630_import_energy_last_week
+                name: Settimana scorsa
+              - entity: sensor.sdm630_import_energy_last_month
+                name: Mese scorso
+              - entity: sensor.sdm630_import_energy_last_year
+                name: Anno scorso
+
+          - type: entities
+            title: Export Periodi
+            show_header_toggle: false
+            entities:
+              - entity: sensor.sdm630_export_energy_today
+                name: Oggi
+              - entity: sensor.sdm630_export_energy_this_week
+                name: Questa settimana
+              - entity: sensor.sdm630_export_energy_this_month
+                name: Questo mese
+              - entity: sensor.sdm630_export_energy_this_year
+                name: Quest'anno
+              - entity: sensor.sdm630_export_energy_last_week
+                name: Settimana scorsa
+              - entity: sensor.sdm630_export_energy_last_month
+                name: Mese scorso
+              - entity: sensor.sdm630_export_energy_last_year
+                name: Anno scorso
+
+      - type: grid
+        cards:
+          - type: entities
+            title: L1 Energie
+            show_header_toggle: false
+            entities:
+              - entity: sensor.sdm630_gateway_sdm630_l1_import_energy
+                name: Import totale
+              - entity: sensor.sdm630_gateway_sdm630_l1_export_energy
+                name: Export totale
+              - entity: sensor.sdm630_l1_import_energy_today
+                name: Import oggi
+              - entity: sensor.sdm630_l1_export_energy_today
+                name: Export oggi
+              - entity: sensor.sdm630_l1_import_energy_this_month
+                name: Import mese
+              - entity: sensor.sdm630_l1_export_energy_this_month
+                name: Export mese
+              - entity: sensor.sdm630_l1_import_energy_this_year
+                name: Import anno
+              - entity: sensor.sdm630_l1_export_energy_this_year
+                name: Export anno
+
+          - type: entities
+            title: L2 Energie
+            show_header_toggle: false
+            entities:
+              - entity: sensor.sdm630_gateway_sdm630_l2_import_energy
+                name: Import totale
+              - entity: sensor.sdm630_gateway_sdm630_l2_export_energy
+                name: Export totale
+              - entity: sensor.sdm630_l2_import_energy_today
+                name: Import oggi
+              - entity: sensor.sdm630_l2_export_energy_today
+                name: Export oggi
+              - entity: sensor.sdm630_l2_import_energy_this_month
+                name: Import mese
+              - entity: sensor.sdm630_l2_export_energy_this_month
+                name: Export mese
+              - entity: sensor.sdm630_l2_import_energy_this_year
+                name: Import anno
+              - entity: sensor.sdm630_l2_export_energy_this_year
+                name: Export anno
+
+          - type: entities
+            title: L3 Energie
+            show_header_toggle: false
+            entities:
+              - entity: sensor.sdm630_gateway_sdm630_l3_import_energy
+                name: Import totale
+              - entity: sensor.sdm630_gateway_sdm630_l3_export_energy
+                name: Export totale
+              - entity: sensor.sdm630_l3_import_energy_today
+                name: Import oggi
+              - entity: sensor.sdm630_l3_export_energy_today
+                name: Export oggi
+              - entity: sensor.sdm630_l3_import_energy_this_month
+                name: Import mese
+              - entity: sensor.sdm630_l3_export_energy_this_month
+                name: Export mese
+              - entity: sensor.sdm630_l3_import_energy_this_year
+                name: Import anno
+              - entity: sensor.sdm630_l3_export_energy_this_year
+                name: Export anno
+
+      - type: grid
+        cards:
+          - type: statistics-graph
+            title: Import/Export Grid
+            chart_type: bar
+            period: day
+            days_to_show: 7
+            stat_types:
+              - change
+            entities:
+              - entity: sensor.grid_import_energy
+                name: Import Grid
+              - entity: sensor.grid_export_energy
+                name: Export Grid
+
+          - type: statistics-graph
+            title: Export per Fase
+            chart_type: bar
+            period: day
+            days_to_show: 7
+            stat_types:
+              - change
+            entities:
+              - entity: sensor.sdm630_gateway_sdm630_l1_export_energy
+                name: L1
+              - entity: sensor.sdm630_gateway_sdm630_l2_export_energy
+                name: L2
+              - entity: sensor.sdm630_gateway_sdm630_l3_export_energy
+                name: L3

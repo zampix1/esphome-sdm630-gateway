@@ -1,0 +1,619 @@
+esphome:
+  name: sdm630-gateway
+  friendly_name: SDM630 Gateway
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: arduino
+
+logger:
+  level: INFO
+
+api:
+  encryption:
+    key: !secret sdm630_api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret sdm630_ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "SDM630-Gateway Fallback"
+    password: !secret sdm630_fallback_ap_password
+
+captive_portal:
+
+web_server:
+  port: 80
+  version: 3
+
+uart:
+  id: uart_modbus
+  tx_pin: GPIO17
+  rx_pin: GPIO18
+  baud_rate: 9600
+  stop_bits: 1
+  parity: NONE
+
+modbus:
+  id: mb1
+  flow_control_pin: GPIO21
+  send_wait_time: 120ms
+
+modbus_controller:
+  - id: sdm630
+    address: 1
+    modbus_id: mb1
+    update_interval: 1s
+    command_throttle: 50ms
+
+sensor:
+  # Instantaneous per-phase values
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L1 Voltage"
+    register_type: read
+    address: 0
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 1
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L2 Voltage"
+    register_type: read
+    address: 2
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 1
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L3 Voltage"
+    register_type: read
+    address: 4
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 1
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L1 Current"
+    register_type: read
+    address: 6
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 3
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L2 Current"
+    register_type: read
+    address: 8
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 3
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L3 Current"
+    register_type: read
+    address: 10
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 3
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L1 Active Power"
+    register_type: read
+    address: 12
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 2
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L2 Active Power"
+    register_type: read
+    address: 14
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 2
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L3 Active Power"
+    register_type: read
+    address: 16
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 2
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L1 Apparent Power"
+    register_type: read
+    address: 18
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "VA"
+    device_class: apparent_power
+    state_class: measurement
+    accuracy_decimals: 2
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L2 Apparent Power"
+    register_type: read
+    address: 20
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "VA"
+    device_class: apparent_power
+    state_class: measurement
+    accuracy_decimals: 2
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L3 Apparent Power"
+    register_type: read
+    address: 22
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "VA"
+    device_class: apparent_power
+    state_class: measurement
+    accuracy_decimals: 2
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L1 Reactive Power"
+    register_type: read
+    address: 24
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "var"
+    state_class: measurement
+    accuracy_decimals: 2
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L2 Reactive Power"
+    register_type: read
+    address: 26
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "var"
+    state_class: measurement
+    accuracy_decimals: 2
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L3 Reactive Power"
+    register_type: read
+    address: 28
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "var"
+    state_class: measurement
+    accuracy_decimals: 2
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L1 Power Factor"
+    register_type: read
+    address: 30
+    register_count: 2
+    value_type: FP32
+    state_class: measurement
+    accuracy_decimals: 3
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L2 Power Factor"
+    register_type: read
+    address: 32
+    register_count: 2
+    value_type: FP32
+    state_class: measurement
+    accuracy_decimals: 3
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L3 Power Factor"
+    register_type: read
+    address: 34
+    register_count: 2
+    value_type: FP32
+    state_class: measurement
+    accuracy_decimals: 3
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L1 Phase Angle"
+    register_type: read
+    address: 36
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "°"
+    state_class: measurement
+    accuracy_decimals: 2
+    skip_updates: 4
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L2 Phase Angle"
+    register_type: read
+    address: 38
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "°"
+    state_class: measurement
+    accuracy_decimals: 2
+    skip_updates: 4
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L3 Phase Angle"
+    register_type: read
+    address: 40
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "°"
+    state_class: measurement
+    accuracy_decimals: 2
+    skip_updates: 4
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    id: total_power_w
+    name: "SDM630 Total Power"
+    register_type: read
+    address: 52
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 2
+
+  # Totals and demand
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 Frequency"
+    register_type: read
+    address: 70
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "Hz"
+    device_class: frequency
+    state_class: measurement
+    accuracy_decimals: 3
+    skip_updates: 4
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 Import Active Energy"
+    register_type: read
+    address: 72
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    accuracy_decimals: 3
+    skip_updates: 9
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 Export Active Energy"
+    register_type: read
+    address: 74
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    accuracy_decimals: 3
+    skip_updates: 9
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 Import Reactive Energy"
+    register_type: read
+    address: 76
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "kVArh"
+    state_class: total_increasing
+    accuracy_decimals: 2
+    skip_updates: 9
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 Export Reactive Energy"
+    register_type: read
+    address: 78
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "kVArh"
+    state_class: total_increasing
+    accuracy_decimals: 2
+    skip_updates: 9
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 Total System Power Demand"
+    register_type: read
+    address: 84
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "W"
+    state_class: measurement
+    accuracy_decimals: 2
+    skip_updates: 9
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 Maximum Total System Power Demand"
+    register_type: read
+    address: 86
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "W"
+    state_class: measurement
+    accuracy_decimals: 2
+    skip_updates: 29
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 Total System VA Demand"
+    register_type: read
+    address: 100
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "VA"
+    device_class: apparent_power
+    state_class: measurement
+    accuracy_decimals: 2
+    skip_updates: 9
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 Maximum Total System VA Demand"
+    register_type: read
+    address: 102
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "VA"
+    device_class: apparent_power
+    state_class: measurement
+    accuracy_decimals: 2
+    skip_updates: 29
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 Neutral Current Demand"
+    register_type: read
+    address: 104
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 3
+    skip_updates: 9
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 Max Neutral Current Demand"
+    register_type: read
+    address: 106
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 3
+    skip_updates: 29
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L1-L2 Voltage"
+    register_type: read
+    address: 200
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 1
+    skip_updates: 9
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L2-L3 Voltage"
+    register_type: read
+    address: 202
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 1
+    skip_updates: 9
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L3-L1 Voltage"
+    register_type: read
+    address: 204
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 1
+    skip_updates: 9
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 Average Line-Line Voltage"
+    register_type: read
+    address: 206
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 1
+    skip_updates: 9
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 Neutral Current"
+    register_type: read
+    address: 224
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 3
+    skip_updates: 9
+
+  # Per-phase energy totals
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L1 Import Energy"
+    register_type: read
+    address: 346
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    accuracy_decimals: 3
+    skip_updates: 9
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L2 Import Energy"
+    register_type: read
+    address: 348
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    accuracy_decimals: 3
+    skip_updates: 9
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L3 Import Energy"
+    register_type: read
+    address: 350
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    accuracy_decimals: 3
+    skip_updates: 9
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L1 Export Energy"
+    register_type: read
+    address: 352
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    accuracy_decimals: 3
+    skip_updates: 9
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L2 Export Energy"
+    register_type: read
+    address: 354
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    accuracy_decimals: 3
+    skip_updates: 9
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm630
+    name: "SDM630 L3 Export Energy"
+    register_type: read
+    address: 356
+    register_count: 2
+    value_type: FP32
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    accuracy_decimals: 3
+    skip_updates: 9
+
+  # Grid-like net-grid power split
+  - platform: template
+    id: grid_import_power_w
+    name: "Grid Import Power"
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 2
+    update_interval: 1s
+    lambda: |-
+      if (!id(total_power_w).has_state()) return NAN;
+      return id(total_power_w).state > 0.0f ? id(total_power_w).state : 0.0f;
+
+  - platform: template
+    id: grid_export_power_w
+    name: "Grid Export Power"
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 2
+    update_interval: 1s
+    lambda: |-
+      if (!id(total_power_w).has_state()) return NAN;
+      return id(total_power_w).state < 0.0f ? -id(total_power_w).state : 0.0f;
