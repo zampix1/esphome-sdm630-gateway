@@ -30,6 +30,24 @@ Default ESPHome pins in `devices/sdm630-gateway.yaml`:
 
 Adjust the pins before flashing if your board wiring is different.
 
+## Reliability
+
+The energy counter registers are protected against Modbus response
+mismatches, which on a busy RTU bus can otherwise record spikes of thousands
+of kWh in a single hour:
+
+- `send_wait_time: 500ms` gives the meter time to answer the largest merged
+  register block (~100 ms of pure wire time at 9600 baud) before the next
+  command is sent. With a shorter timeout, a late CRC-valid response can be
+  matched to the wrong request — Modbus RTU responses carry no register
+  address — and float data from voltage/current registers gets decoded into
+  the energy sensors.
+- Every `total_increasing` energy sensor has a plausibility filter that
+  rejects decreases and implausible jumps (>1 kWh per ~10 s poll, i.e.
+  ~360 kW), logs each rejected reading as a warning tagged `sdm630.<sensor>`,
+  and re-syncs automatically after 6 consecutive consistent rejections so a
+  reboot or a genuine counter change can never lock the filter.
+
 ## Repository Layout
 
 - `devices/sdm630-gateway.yaml` - ESPHome node configuration.

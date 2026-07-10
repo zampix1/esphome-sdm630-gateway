@@ -42,7 +42,10 @@ uart:
 modbus:
   id: mb1
   flow_control_pin: GPIO21
-  send_wait_time: 120ms
+  # Must exceed worst-case response time: the 42-register block needs ~100 ms
+  # of wire time at 9600 baud plus meter processing. At 120 ms, late responses
+  # were matched to the next command and decoded into the wrong sensors.
+  send_wait_time: 500ms
 
 modbus_controller:
   - id: sdm630
@@ -335,6 +338,21 @@ sensor:
     state_class: total_increasing
     accuracy_decimals: 3
     skip_updates: 9
+    filters:
+      - lambda: |-
+          // Reject decreases and jumps >1 kWh per 10 s poll (>360 kW);
+          // re-sync after 6 consecutive rejects (~1 min plateau).
+          static float last = NAN;
+          static uint8_t rejects = 0;
+          if (isnan(x)) return {};
+          if (isnan(last)) { last = x; return x; }
+          if ((x < last - 0.01f || x > last + 1.0f) && ++rejects < 6) {
+            ESP_LOGW("sdm630.import_energy", "rejected %.3f (last %.3f)", x, last);
+            return {};
+          }
+          rejects = 0;
+          last = x;
+          return x;
 
   - platform: modbus_controller
     modbus_controller_id: sdm630
@@ -348,6 +366,19 @@ sensor:
     state_class: total_increasing
     accuracy_decimals: 3
     skip_updates: 9
+    filters:
+      - lambda: |-
+          static float last = NAN;
+          static uint8_t rejects = 0;
+          if (isnan(x)) return {};
+          if (isnan(last)) { last = x; return x; }
+          if ((x < last - 0.01f || x > last + 1.0f) && ++rejects < 6) {
+            ESP_LOGW("sdm630.export_energy", "rejected %.3f (last %.3f)", x, last);
+            return {};
+          }
+          rejects = 0;
+          last = x;
+          return x;
 
   - platform: modbus_controller
     modbus_controller_id: sdm630
@@ -360,6 +391,19 @@ sensor:
     state_class: total_increasing
     accuracy_decimals: 2
     skip_updates: 9
+    filters:
+      - lambda: |-
+          static float last = NAN;
+          static uint8_t rejects = 0;
+          if (isnan(x)) return {};
+          if (isnan(last)) { last = x; return x; }
+          if ((x < last - 0.01f || x > last + 1.0f) && ++rejects < 6) {
+            ESP_LOGW("sdm630.import_reactive", "rejected %.3f (last %.3f)", x, last);
+            return {};
+          }
+          rejects = 0;
+          last = x;
+          return x;
 
   - platform: modbus_controller
     modbus_controller_id: sdm630
@@ -372,6 +416,19 @@ sensor:
     state_class: total_increasing
     accuracy_decimals: 2
     skip_updates: 9
+    filters:
+      - lambda: |-
+          static float last = NAN;
+          static uint8_t rejects = 0;
+          if (isnan(x)) return {};
+          if (isnan(last)) { last = x; return x; }
+          if ((x < last - 0.01f || x > last + 1.0f) && ++rejects < 6) {
+            ESP_LOGW("sdm630.export_reactive", "rejected %.3f (last %.3f)", x, last);
+            return {};
+          }
+          rejects = 0;
+          last = x;
+          return x;
 
   - platform: modbus_controller
     modbus_controller_id: sdm630
@@ -527,6 +584,19 @@ sensor:
     state_class: total_increasing
     accuracy_decimals: 3
     skip_updates: 9
+    filters:
+      - lambda: |-
+          static float last = NAN;
+          static uint8_t rejects = 0;
+          if (isnan(x)) return {};
+          if (isnan(last)) { last = x; return x; }
+          if ((x < last - 0.01f || x > last + 1.0f) && ++rejects < 6) {
+            ESP_LOGW("sdm630.l1_import", "rejected %.3f (last %.3f)", x, last);
+            return {};
+          }
+          rejects = 0;
+          last = x;
+          return x;
 
   - platform: modbus_controller
     modbus_controller_id: sdm630
@@ -540,6 +610,19 @@ sensor:
     state_class: total_increasing
     accuracy_decimals: 3
     skip_updates: 9
+    filters:
+      - lambda: |-
+          static float last = NAN;
+          static uint8_t rejects = 0;
+          if (isnan(x)) return {};
+          if (isnan(last)) { last = x; return x; }
+          if ((x < last - 0.01f || x > last + 1.0f) && ++rejects < 6) {
+            ESP_LOGW("sdm630.l2_import", "rejected %.3f (last %.3f)", x, last);
+            return {};
+          }
+          rejects = 0;
+          last = x;
+          return x;
 
   - platform: modbus_controller
     modbus_controller_id: sdm630
@@ -553,6 +636,19 @@ sensor:
     state_class: total_increasing
     accuracy_decimals: 3
     skip_updates: 9
+    filters:
+      - lambda: |-
+          static float last = NAN;
+          static uint8_t rejects = 0;
+          if (isnan(x)) return {};
+          if (isnan(last)) { last = x; return x; }
+          if ((x < last - 0.01f || x > last + 1.0f) && ++rejects < 6) {
+            ESP_LOGW("sdm630.l3_import", "rejected %.3f (last %.3f)", x, last);
+            return {};
+          }
+          rejects = 0;
+          last = x;
+          return x;
 
   - platform: modbus_controller
     modbus_controller_id: sdm630
@@ -566,6 +662,19 @@ sensor:
     state_class: total_increasing
     accuracy_decimals: 3
     skip_updates: 9
+    filters:
+      - lambda: |-
+          static float last = NAN;
+          static uint8_t rejects = 0;
+          if (isnan(x)) return {};
+          if (isnan(last)) { last = x; return x; }
+          if ((x < last - 0.01f || x > last + 1.0f) && ++rejects < 6) {
+            ESP_LOGW("sdm630.l1_export", "rejected %.3f (last %.3f)", x, last);
+            return {};
+          }
+          rejects = 0;
+          last = x;
+          return x;
 
   - platform: modbus_controller
     modbus_controller_id: sdm630
@@ -579,6 +688,19 @@ sensor:
     state_class: total_increasing
     accuracy_decimals: 3
     skip_updates: 9
+    filters:
+      - lambda: |-
+          static float last = NAN;
+          static uint8_t rejects = 0;
+          if (isnan(x)) return {};
+          if (isnan(last)) { last = x; return x; }
+          if ((x < last - 0.01f || x > last + 1.0f) && ++rejects < 6) {
+            ESP_LOGW("sdm630.l2_export", "rejected %.3f (last %.3f)", x, last);
+            return {};
+          }
+          rejects = 0;
+          last = x;
+          return x;
 
   - platform: modbus_controller
     modbus_controller_id: sdm630
@@ -592,6 +714,19 @@ sensor:
     state_class: total_increasing
     accuracy_decimals: 3
     skip_updates: 9
+    filters:
+      - lambda: |-
+          static float last = NAN;
+          static uint8_t rejects = 0;
+          if (isnan(x)) return {};
+          if (isnan(last)) { last = x; return x; }
+          if ((x < last - 0.01f || x > last + 1.0f) && ++rejects < 6) {
+            ESP_LOGW("sdm630.l3_export", "rejected %.3f (last %.3f)", x, last);
+            return {};
+          }
+          rejects = 0;
+          last = x;
+          return x;
 
   # Grid-like net-grid power split
   - platform: template
